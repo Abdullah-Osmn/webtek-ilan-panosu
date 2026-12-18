@@ -133,3 +133,45 @@ footer {
     text-align: center;
     padding: 20px;
 }
+#ilanlar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.kart {
+    background-color: var(--acik);
+    border: 1px solid #cad5dc;
+    border-left: 4px solid var(--ana);
+    border-radius: 12px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+    transition: box-shadow 0.2s;
+}
+
+.kart:hover {
+    box-shadow: 0 6px 15px #00000015;
+}
+
+.kart h3 {
+    color: var(--ana);
+    margin-top: 0;
+}
+
+.kart p {
+    line-height: 1.6;
+}
+
+@media (min-width: 700px) {
+    #ilanlar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1050px) {
+    #ilanlar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
