@@ -1,0 +1,135 @@
+:root {
+    --ton: 192;
+    --ana: hsl(var(--ton) 60% 35%);
+    --koyu: hsl(var(--ton) 55% 16%);
+    --acik: hsl(var(--ton) 65% 94%);
+    --zemin: #f4f7f9;
+    --metin: #26343e;
+    --beyaz: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--zemin);
+    color: var(--metin);
+}
+
+header {
+    background: linear-gradient(120deg, var(--koyu), var(--ana));
+    color: var(--beyaz);
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 2px;
+    margin: 0 0 24px;
+}
+
+nav a {
+    display: inline-block;
+    color: var(--beyaz);
+    text-decoration: none;
+    border: 1px solid #ffffff70;
+    padding: 10px 24px;
+    margin: 5px;
+    border-radius: 8px;
+}
+
+nav a:hover {
+    background-color: var(--beyaz);
+    color: var(--ana);
+}
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: var(--beyaz);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #0000000d;
+    border-top: 4px solid var(--ana);
+}
+
+h2 {
+    color: var(--ana);
+    margin-top: 0;
+}
+
+form {
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: 600;
+}
+
+input:not([type="checkbox"]),
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cad5dc;
+    border-radius: 8px;
+    background-color: var(--acik);
+    font-size: 15px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--ana);
+}
+
+label[for="onay"] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+button {
+    background-color: var(--ana);
+    color: var(--beyaz);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--koyu);
+}
+
+#basvuru-ileti {
+    text-align: center;
+    color: var(--ana);
+    font-weight: bold;
+}
+
+footer {
+    background-color: var(--koyu);
+    color: var(--beyaz);
+    text-align: center;
+    padding: 20px;
+}
