@@ -7,6 +7,9 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = JSON.parse(
+    localStorage.getItem("basvuracaklarim") || "[]"
+);
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +36,19 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+dugme.type = "button";
+dugme.className = "basvur";
+dugme.dataset.id = ilan.id;
+
+if (basvuracaklarim.includes(ilan.id)) {
+    dugme.textContent = "Listemden çıkar";
+    dugme.classList.add("secili");
+} else {
+    dugme.textContent = "Listeme ekle";
+}
+
+li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -57,10 +72,62 @@ async function baslat() {
 
     ilanlar = await yanit.json(); // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
 
-    ciz(ilanlar);
+    suz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
 
+function suz() {
+    const secilenAlan = $("#alan").value;
+    const aranan = $("#arama").value.trim().toLocaleLowerCase("tr-TR");
+
+    const sonuc = ilanlar.filter(function (ilan) {
+        const alanUygun = secilenAlan === "" || ilan.alan === secilenAlan;
+
+        const pozisyon = ilan.pozisyon.toLocaleLowerCase("tr-TR");
+        const firma = ilan.firma.toLocaleLowerCase("tr-TR");
+
+        const aramaUygun = pozisyon.includes(aranan) ||
+                           firma.includes(aranan);
+
+        return alanUygun && aramaUygun;
+    });
+
+    ciz(sonuc);
+}
+
+$("#alan").addEventListener("change", suz);
+$("#arama").addEventListener("input", suz);
+
+function sayaciGuncelle() {
+    $("#liste-sayisi").textContent =
+        "Başvuracaklarım: " + basvuracaklarim.length;
+}
+
+$("#ilanlar").addEventListener("click", function (olay) {
+    const dugme = olay.target.closest(".basvur");
+
+    if (!dugme) return;
+
+    const id = Number(dugme.dataset.id);
+
+    if (basvuracaklarim.includes(id)) {
+        basvuracaklarim = basvuracaklarim.filter(
+            numara => numara !== id
+        );
+    } else {
+        basvuracaklarim.push(id);
+    }
+
+    localStorage.setItem(
+        "basvuracaklarim",
+        JSON.stringify(basvuracaklarim)
+    );
+
+    sayaciGuncelle();
+    suz();
+});
+
+sayaciGuncelle();
 baslat();

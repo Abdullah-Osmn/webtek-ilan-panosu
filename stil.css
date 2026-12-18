@@ -175,3 +175,52 @@ footer {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+.suzgecler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.suzgecler > div {
+    flex: 1 1 230px;
+}
+
+.suzgecler label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#durum {
+    color: var(--ana);
+    font-weight: 600;
+}
+.ilan-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ilan-baslik h2 {
+    margin: 0;
+}
+
+#liste-sayisi {
+    background-color: var(--ana);
+    color: var(--beyaz);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.basvur {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.basvur.secili {
+    background-color: var(--koyu);
+}
