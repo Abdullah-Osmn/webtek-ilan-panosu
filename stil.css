@@ -239,3 +239,21 @@ footer {
     width: 18px;
     height: 18px;
 }
+.ilan-turu {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.ilan-turu.staj {
+    background-color: var(--ana);
+    color: white;
+}
+
+.ilan-turu.is {
+    background-color: #256c45;
+    color: white;
+}

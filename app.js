@@ -31,9 +31,7 @@ function kart(ilan) {
   firma.textContent = `${ilan.firma} · ${ilan.sehir}`;
 
   const bilgi = document.createElement("p");
-  bilgi.textContent = `${ALAN_ADI[ilan.alan] ?? ilan.alan} · ` +
-    `${ilan.tur === "staj" ? "Staj" : "İş"} · son başvuru ${ilan.sonBasvuru}`;
-
+  bilgi.textContent = `${ALAN_ADI[ilan.alan] ?? ilan.alan} · Son başvuru: ${ilan.sonBasvuru}`;
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
@@ -49,7 +47,11 @@ if (basvuracaklarim.includes(ilan.id)) {
     dugme.textContent = "Listeme ekle";
 }
 
-li.append(baslik, firma, bilgi, aciklama, dugme);
+const etiket = document.createElement("span");
+etiket.className = "ilan-turu " + ilan.tur;
+etiket.textContent = ilan.tur === "staj" ? "STAJ" : "İŞ";
+
+li.append(etiket, baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -104,6 +106,7 @@ if (siralama === "tarih") {
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 $("#sadece-listem").addEventListener("change", suz);
+$("#siralama").addEventListener("change", suz);
 
 function sayaciGuncelle() {
     $("#liste-sayisi").textContent =
