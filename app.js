@@ -87,7 +87,17 @@ function suz() {
         return alanUygun && aramaUygun &&
        (!sadeceListem || basvuracaklarim.includes(ilan.id));
     });
+const siralama = $("#siralama").value;
 
+if (siralama === "tarih") {
+    sonuc.sort((a, b) =>
+        a.sonBasvuru.localeCompare(b.sonBasvuru)
+    );
+} else if (siralama === "alfabetik") {
+    sonuc.sort((a, b) =>
+        a.pozisyon.localeCompare(b.pozisyon, "tr")
+    );
+}
     ciz(sonuc);
 }
 
