@@ -29,3 +29,10 @@ CSS tasarımı ve karşılaştığım hataların çözümü
 konularında yardım aldım.
 Kodları VS Code'a ekleyerek Live Server üzerinden
 test ettim.
+## Ek Geliştirmeler
+
+- Kaydedilen ilanlara özel filtreleme.
+- Tarihe ve pozisyon adına göre sıralama.
+- Staj ve iş ilanları için renkli etiketler.
+- Tek tıklamayla filtreleri temizleme.
+- Geliştirilmiş kart tasarımı ve geçiş efektleri.

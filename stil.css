@@ -268,3 +268,54 @@ footer {
     background-color: var(--ana);
     color: white;
 }
+.kart {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+        150deg, var(--beyaz), var(--acik)
+    );
+    padding: 22px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px #00000018;
+}
+
+.kart .ilan-turu {
+    align-self: flex-start;
+}
+
+.kart p {
+    margin: 0 0 14px;
+}
+
+.kart p:first-of-type {
+    font-weight: 600;
+}
+
+.kart p:nth-of-type(2) {
+    background-color: var(--acik);
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.kart .basvur {
+    margin-top: auto;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 44px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kart {
+        transition: none;
+    }
+
+    .kart:hover {
+        transform: none;
+    }
+}
