@@ -257,3 +257,14 @@ footer {
     background-color: #256c45;
     color: white;
 }
+#filtre-temizle {
+    background: transparent;
+    color: var(--ana);
+    border: 1px solid var(--ana);
+    margin-top: 12px;
+}
+
+#filtre-temizle:hover {
+    background-color: var(--ana);
+    color: white;
+}

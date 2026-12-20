@@ -107,6 +107,14 @@ $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 $("#sadece-listem").addEventListener("change", suz);
 $("#siralama").addEventListener("change", suz);
+$("#filtre-temizle").addEventListener("click", function () {
+    $("#alan").value = "";
+    $("#arama").value = "";
+    $("#siralama").value = "";
+    $("#sadece-listem").checked = false;
+
+    suz();
+});
 
 function sayaciGuncelle() {
     $("#liste-sayisi").textContent =
