@@ -224,3 +224,18 @@ footer {
 .basvur.secili {
     background-color: var(--koyu);
 }
+.liste-filtresi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--acik);
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.liste-filtresi input {
+    accent-color: var(--ana);
+    width: 18px;
+    height: 18px;
+}

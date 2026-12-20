@@ -63,16 +63,7 @@ function ciz(liste) {
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-
-    // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    if (!yanit.ok) {
-    throw new Error("HTTP hatası: " + yanit.status);
-}
-    // Hata mesajında yanıtın durum kodu yazsın.
-
-    ilanlar = await yanit.json(); // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
-
+    ilanlar = await ilanlariGetir(ADRES);
     suz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
@@ -82,6 +73,7 @@ async function baslat() {
 function suz() {
     const secilenAlan = $("#alan").value;
     const aranan = $("#arama").value.trim().toLocaleLowerCase("tr-TR");
+    const sadeceListem = $("#sadece-listem").checked;
 
     const sonuc = ilanlar.filter(function (ilan) {
         const alanUygun = secilenAlan === "" || ilan.alan === secilenAlan;
@@ -92,7 +84,8 @@ function suz() {
         const aramaUygun = pozisyon.includes(aranan) ||
                            firma.includes(aranan);
 
-        return alanUygun && aramaUygun;
+        return alanUygun && aramaUygun &&
+       (!sadeceListem || basvuracaklarim.includes(ilan.id));
     });
 
     ciz(sonuc);
@@ -100,6 +93,7 @@ function suz() {
 
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
+$("#sadece-listem").addEventListener("change", suz);
 
 function sayaciGuncelle() {
     $("#liste-sayisi").textContent =
